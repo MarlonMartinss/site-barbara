@@ -226,28 +226,25 @@ a:hover .bola{transform:rotate(45deg)}
   <div class="tratamentos">
     <div class="trat largo">
       <div class="espia" id="casos">
-        <a class="img" data-t="Remoções de manchas brancas" data-s="Com mínimos desgastes" data-wa="remoção de manchas brancas" href="#" target="_blank" rel="noopener">
+        <div class="img" data-t="Remoções de manchas brancas" data-s="Com mínimos desgastes">
           <video src="assets/caso-estetica.mp4" poster="assets/caso-estetica.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Caso 1, antes e depois: remoção de manchas brancas"></video>
           <p class="selo topo-esq">Caso real</p>
-          <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-        </a>
-        <a class="img" data-t="Remoções de manchas brancas" data-s="Com mínimos desgastes" data-wa="remoção de manchas brancas" href="#" target="_blank" rel="noopener">
+        </div>
+        <div class="img" data-t="Remoções de manchas brancas" data-s="Com mínimos desgastes">
           <video src="assets/caso-estetica-2.mp4" poster="assets/caso-estetica-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Caso 2, antes e depois: remoção de manchas brancas"></video>
           <p class="selo topo-esq">Caso real</p>
-          <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-        </a>
+        </div>
       </div>
       <div class="conta" aria-hidden="true"><span id="casos-n">1 / 2</span><span class="barra"><i id="casos-b"></i></span><span>arraste</span></div>
-      <a class="rot" data-wa="remoção de manchas brancas" href="#" target="_blank" rel="noopener"><div><h2 id="casos-t">Remoções de manchas brancas</h2><p id="casos-s">Com mínimos desgastes</p></div></a>
+      <div class="rot"><div><h2 id="casos-t">Remoções de manchas brancas</h2><p id="casos-s">Com mínimos desgastes</p></div></div>
     </div>
-    <a class="trat largo" data-wa="faceta em resina composta" href="#" target="_blank" rel="noopener">
+    <div class="trat largo">
       <div class="img">
         <video src="assets/caso-faceta.mp4" poster="assets/caso-faceta.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois: faceta em resina composta em dente escurecido"></video>
         <p class="selo topo-esq">Caso real</p>
-        <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
       </div>
       <div class="rot"><div><h2>Faceta em resina composta</h2><p>Dente escurecido</p></div></div>
-    </a>
+    </div>
     <a class="trat" data-wa="tratamento de canal" href="#" target="_blank" rel="noopener">
       <div class="img" style="background-image:url(assets/dra-barbara-canal.jpg);background-position:50% 18%" role="img" aria-label="Dra. Bárbara Leal">
         <p class="selo topo-esq">Endodontia</p>
@@ -288,6 +285,11 @@ a:hover .bola{transform:rotate(45deg)}
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelectorAll("video").forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
   }
+  document.querySelectorAll(".trat video").forEach(function(v){
+    var caixa = v.parentElement;
+    caixa.style.cursor = "pointer";
+    caixa.addEventListener("click", function(){ if (v.paused) v.play(); else v.pause(); });
+  });
   var casos = document.getElementById("casos");
   if (casos) casos.addEventListener("scroll", function(){
     var itens = casos.querySelectorAll(".img"), i = 0, menor = Infinity;
