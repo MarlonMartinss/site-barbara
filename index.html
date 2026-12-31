@@ -250,13 +250,12 @@ a:hover .bola{transform:rotate(45deg)}
       </div>
       <div class="rot"><span class="num">02</span><div><h2>Tratamento de canal</h2><p>Faça seu procedimento sem medo com uma especialista</p></div></div>
     </a>
-    <a class="trat" data-wa="cáries e dor de dente" href="#" target="_blank" rel="noopener">
-      <div class="img arte a3">
-        <p class="selo topo-esq">Clínica geral</p>
-        <p class="palavra" aria-hidden="true">sem<br>dor</p>
+    <a class="trat" data-wa="alinhadores invisíveis" href="#" target="_blank" rel="noopener">
+      <div class="img" style="background-image:url(assets/alinhadores.jpg);background-position:50% 55%" role="img" aria-label="Alinhadores invisíveis no estojo">
+        <p class="selo topo-esq">Ortodontia</p>
         <span class="bola"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
       </div>
-      <div class="rot"><span class="num">03</span><div><h2>Cáries e dor de dente</h2><p>Avaliação e tratamento</p></div></div>
+      <div class="rot"><span class="num">03</span><div><h2>Alinhadores invisíveis</h2><p>Seu sorriso alinhado e discreto</p></div></div>
     </a>
   </div>
 
@@ -306,7 +305,7 @@ a:hover .bola{transform:rotate(45deg)}
   var agendar = "Olá! Gostaria de agendar uma consulta com a Dra. Bárbara";
   document.querySelectorAll("[data-wa]").forEach(function(a){
     var t = a.getAttribute("data-wa");
-    var msg = agendar;
+    var msg = t === "alinhadores invisíveis" ? "Olá, gostaria de saber mais sobre os alinhadores invisíveis." : agendar;
     a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg);
   });
 })();
