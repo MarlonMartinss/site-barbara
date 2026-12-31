@@ -116,7 +116,7 @@ a:hover .bola{transform:rotate(45deg)}
 .espia .img{flex:0 0 84%;scroll-snap-align:start;aspect-ratio:3/2}
 .conta{display:flex;align-items:center;font-family:var(--display);font-size:13px;color:var(--suave);letter-spacing:.12em;margin-top:-2px}
 .conta .barra{flex:1;height:2px;background:var(--linha);margin:0 14px;border-radius:2px;position:relative;overflow:hidden}
-.conta .barra i{position:absolute;inset:0 66.667% 0 0;background:var(--azul);transition:transform .3s}
+.conta .barra i{position:absolute;inset:0 50% 0 0;background:var(--azul);transition:transform .3s}
 .trat .rot{display:flex;gap:12px;align-items:baseline}
 .trat .num{font-family:var(--display);font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 .trat h2{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;text-wrap:balance}
@@ -236,15 +236,18 @@ a:hover .bola{transform:rotate(45deg)}
           <p class="selo topo-esq">Caso real</p>
           <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
         </a>
-        <a class="img" data-t="Faceta em resina composta" data-s="Dente escurecido" data-wa="faceta em resina composta" href="#" target="_blank" rel="noopener">
-          <video src="assets/caso-faceta.mp4" poster="assets/caso-faceta.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Caso 3, antes e depois: faceta em resina composta em dente escurecido"></video>
-          <p class="selo topo-esq">Caso real</p>
-          <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-        </a>
       </div>
-      <div class="conta" aria-hidden="true"><span id="casos-n">1 / 3</span><span class="barra"><i id="casos-b"></i></span><span>arraste</span></div>
+      <div class="conta" aria-hidden="true"><span id="casos-n">1 / 2</span><span class="barra"><i id="casos-b"></i></span><span>arraste</span></div>
       <a class="rot" data-wa="remoção de manchas brancas" href="#" target="_blank" rel="noopener"><div><h2 id="casos-t">Remoções de manchas brancas</h2><p id="casos-s">Com mínimos desgastes</p></div></a>
     </div>
+    <a class="trat largo" data-wa="faceta em resina composta" href="#" target="_blank" rel="noopener">
+      <div class="img">
+        <video src="assets/caso-faceta.mp4" poster="assets/caso-faceta.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois: faceta em resina composta em dente escurecido"></video>
+        <p class="selo topo-esq">Caso real</p>
+        <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+      </div>
+      <div class="rot"><div><h2>Faceta em resina composta</h2><p>Dente escurecido</p></div></div>
+    </a>
     <a class="trat" data-wa="tratamento de canal" href="#" target="_blank" rel="noopener">
       <div class="img" style="background-image:url(assets/dra-barbara-canal.jpg);background-position:50% 18%" role="img" aria-label="Dra. Bárbara Leal">
         <p class="selo topo-esq">Endodontia</p>
