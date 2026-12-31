@@ -234,11 +234,11 @@ a:hover .bola{transform:rotate(45deg)}
     <div class="trat largo">
       <div class="espia" id="casos">
         <div class="img" data-t="Remoções de manchas brancas" data-s="Com mínimos desgastes">
-          <video src="assets/caso-estetica.mp4" poster="assets/caso-estetica.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Caso 1, antes e depois: remoção de manchas brancas"></video>
+          <video src="assets/caso-estetica.mp4" poster="assets/caso-estetica.jpg" autoplay muted loop playsinline preload="auto" aria-label="Caso 1, antes e depois: remoção de manchas brancas"></video>
           <p class="selo topo-esq">Caso real</p>
         </div>
         <div class="img" data-t="Remoções de manchas brancas" data-s="Com mínimos desgastes">
-          <video src="assets/caso-estetica-2.mp4" poster="assets/caso-estetica-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Caso 2, antes e depois: remoção de manchas brancas"></video>
+          <video src="assets/caso-estetica-2.mp4" poster="assets/caso-estetica-2.jpg" autoplay muted loop playsinline preload="auto" aria-label="Caso 2, antes e depois: remoção de manchas brancas"></video>
           <p class="selo topo-esq">Caso real</p>
         </div>
       </div>
@@ -247,7 +247,7 @@ a:hover .bola{transform:rotate(45deg)}
     </div>
     <div class="trat largo">
       <div class="img">
-        <video src="assets/caso-faceta.mp4" poster="assets/caso-faceta.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois: faceta em resina composta em dente escurecido"></video>
+        <video src="assets/caso-faceta.mp4" poster="assets/caso-faceta.jpg" autoplay muted loop playsinline preload="auto" aria-label="Antes e depois: faceta em resina composta em dente escurecido"></video>
         <p class="selo topo-esq">Caso real</p>
       </div>
       <div class="rot"><div><h2>Faceta em resina composta</h2><p>Dente escurecido</p></div></div>
@@ -316,14 +316,38 @@ a:hover .bola{transform:rotate(45deg)}
 <script>
 // Links do WhatsApp: troque o número aqui se mudar.
 (function(){
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll("video").forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+  // Vídeos: começam sozinhos (sem som, em loop) e só param quando a pessoa toca para pausar.
+  var videos = [].slice.call(document.querySelectorAll(".trat video"));
+  var liberadoEm = 0;
+  function tocar(v){
+    if (v.dataset.pausado) return;
+    v.muted = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){});
   }
-  document.querySelectorAll(".trat video").forEach(function(v){
+  videos.forEach(function(v){
     var caixa = v.parentElement;
     caixa.style.cursor = "pointer";
-    caixa.addEventListener("click", function(){ if (v.paused) v.play(); else v.pause(); });
+    caixa.addEventListener("click", function(){
+      if (Date.now() - liberadoEm < 600) return;
+      if (v.paused) { delete v.dataset.pausado; tocar(v); }
+      else { v.dataset.pausado = "1"; v.pause(); }
+    });
+    tocar(v);
+    v.addEventListener("loadeddata", function(){ tocar(v); });
   });
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) tocar(e.target); });
+    }, { threshold: 0.25 });
+    videos.forEach(function(v){ obs.observe(v); });
+  }
+  // Se o aparelho bloquear o início automático (ex.: modo de pouca energia), o primeiro toque ou rolagem libera.
+  function destravar(){ videos.forEach(function(v){ if (v.paused && !v.dataset.pausado) { liberadoEm = Date.now(); tocar(v); } }); }
+  ["touchstart", "scroll", "pointerdown"].forEach(function(ev){
+    window.addEventListener(ev, destravar, { passive: true, once: true });
+  });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) destravar(); });
   function carrossel(id, seletor, aoMudar){
     var c = document.getElementById(id);
     if (!c) return;
