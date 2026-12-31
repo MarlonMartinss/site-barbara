@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Bárbara Leal · Dentista em Braço do Norte</title>
+<meta name="description" content="Dra. Bárbara Leal, cirurgiã-dentista em Braço do Norte, SC (CROSC 19058). Clareamento, tratamento de canal, cáries e dor de dente. Agende sua consulta pelo WhatsApp.">
+<meta name="theme-color" content="#0d1c2e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dra. Bárbara Leal · Dentista em Braço do Norte">
+<meta property="og:description" content="Clareamento, canal, cáries e dor de dente. Agende sua consulta pelo WhatsApp.">
+<meta property="og:image" content="https://lealsaudeodontologica.com.br/assets/dra-barbara.jpg">
+<link rel="icon" type="image/png" href="assets/marca.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Dra. Bárbara Leal · Leal Saúde Odontológica",
+  "telephone": "+55 48 99940-0140",
+  "address": { "@type": "PostalAddress", "addressLocality": "Braço do Norte", "addressRegion": "SC", "addressCountry": "BR" },
+  "sameAs": ["https://www.instagram.com/dra.barbaraleal/", "https://www.instagram.com/lealsaudeodontologica/"]
+}
+</script>
+<style>
+:root{
+  /* Layout: coluna única estreita (link da bio), blocos de imagem arredondados, botões em pílula */
+  --fundo:#0d1c2e;        /* azul-marinho profundo */
+  --fundo-2:#14293f;      /* superfície */
+  --gelo:#eef4f8;         /* texto e botões claros */
+  --azul:#9cc8ea;         /* azul da marca Leal */
+  --azul-forte:#2f6fb0;   /* azul da blusa/identidade */
+  --suave:rgba(238,244,248,.62);
+  --linha:rgba(238,244,248,.16);
+  --display:"Urbanist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --texto:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --raio:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--gelo);font-family:var(--texto);font-size:16px;line-height:1.45;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+p,h1,h2{margin:0}
+a:focus-visible{outline:2px solid var(--azul);outline-offset:4px;border-radius:8px}
+
+/* marca d'água */
+.fundo-marca{position:fixed;right:-12vw;top:8vh;width:min(70vw,640px);aspect-ratio:1;background:var(--gelo);opacity:.035;pointer-events:none;
+  -webkit-mask:url(assets/marca.png) center/contain no-repeat;mask:url(assets/marca.png) center/contain no-repeat}
+
+/* topo */
+.topo{position:relative;border-bottom:1px solid rgba(238,244,248,.07);background:rgba(8,18,31,.55)}
+.topo-in{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .marca{width:34px;height:34px;background:var(--azul);-webkit-mask:url(assets/marca.png) center/contain no-repeat;mask:url(assets/marca.png) center/contain no-repeat}
+.logo .leal{width:88px;height:44px;background:var(--gelo);-webkit-mask:url(assets/leal.png) center/contain no-repeat;mask:url(assets/leal.png) center/contain no-repeat}
+.logo small{font-family:var(--display);font-size:8.5px;letter-spacing:.28em;line-height:1.5;text-transform:uppercase;color:var(--suave);padding-top:14px}
+.pilula-topo{display:none;align-items:center;gap:10px;background:var(--gelo);color:var(--fundo);border-radius:999px;padding:10px 14px 10px 18px;font-family:var(--display);font-weight:600;font-size:14.5px;transition:transform .25s}
+.pilula-topo:hover{transform:translateY(-1px)}
+.seta{width:1em;height:1em;flex:none}
+
+/* coluna */
+.pagina{position:relative;max-width:662px;margin:0 auto;padding:44px 24px 0;display:flex;flex-direction:column;gap:22px}
+.olho{font-family:var(--display);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--azul)}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(34px,9.6vw,42px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1 span{color:var(--azul);font-weight:500}
+.cabeca{display:flex;flex-direction:column;gap:12px}
+
+/* capa */
+.capa{display:grid;grid-template-columns:2.15fr 1fr;gap:12px;margin-top:6px}
+.img{position:relative;border-radius:var(--raio);overflow:hidden;background:var(--fundo-2) center/cover no-repeat;isolation:isolate}
+.capa .grande{aspect-ratio:9/16;background-image:url(assets/dra-barbara.jpg)}
+.capa .lado{display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.capa .lado .img:nth-child(2){background-image:url(assets/clinica.jpg);background-position:50% 100%}
+.cetim{background:
+  radial-gradient(120% 90% at 15% 10%,rgba(255,255,255,.55),transparent 55%),
+  radial-gradient(90% 70% at 90% 85%,rgba(47,111,176,.55),transparent 60%),
+  linear-gradient(155deg,#cfe4f5 0%,#9cc8ea 45%,#6fa5d3 100%)}
+.cetim::after{content:"";position:absolute;inset:0;margin:auto;width:58%;aspect-ratio:1;background:#fff;opacity:.92;
+  -webkit-mask:url(assets/marca.png) center/contain no-repeat;mask:url(assets/marca.png) center/contain no-repeat}
+.selo{position:absolute;left:12px;bottom:12px;background:rgba(13,28,46,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gelo);border-radius:999px;padding:7px 14px;font-size:13px;font-family:var(--display);font-weight:500}
+.selo.topo-esq{bottom:auto;top:12px}
+.assinatura{display:flex;flex-direction:column;gap:2px}
+.assinatura b{font-family:var(--display);font-weight:500;font-size:18px}
+.assinatura span{font-size:14px;color:var(--suave)}
+
+/* botão principal */
+.cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--gelo);color:var(--fundo);border-radius:999px;padding:10px 10px 10px 28px;min-height:64px;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(156,200,234,.55)}
+.cta div{display:flex;flex-direction:column;line-height:1.2}
+.cta b{font-family:var(--display);font-weight:600;font-size:17px}
+.cta small{font-size:12.5px;opacity:.66}
+.bola{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fundo);color:var(--gelo);display:grid;place-items:center;font-size:16px;transition:transform .3s}
+a:hover .bola{transform:rotate(45deg)}
+.bola.clara{background:var(--gelo);color:var(--fundo);width:38px;height:38px;font-size:14px}
+
+/* tratamentos */
+.faixa{display:flex;align-items:center;gap:14px;margin-top:26px;font-family:var(--display);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave)}
+.faixa::after{content:"";order:1;flex:1;height:1px;background:var(--linha)}
+.faixa span:last-child{order:2;font-variant-numeric:tabular-nums}
+.tratamentos{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+.trat{display:flex;flex-direction:column;gap:14px}
+.trat.largo{grid-column:1/-1}
+.trat .img{aspect-ratio:157/215}
+.trat.largo .img{aspect-ratio:327/190}
+.trat .bola{position:absolute;right:12px;bottom:12px;width:38px;height:38px;font-size:14px}
+.trat .rot{display:flex;gap:12px;align-items:baseline}
+.trat .num{font-family:var(--display);font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.trat h2{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;text-wrap:balance}
+.trat.largo h2{font-size:25px}
+.trat p{font-size:14.5px;color:var(--azul);margin-top:5px;line-height:1.35}
+.arte{background:var(--fundo-2)}
+.arte::before{content:"";position:absolute;inset:0;z-index:-1}
+.arte.a1::before{background:
+  radial-gradient(60% 80% at 78% 30%,rgba(255,255,255,.9),transparent 60%),
+  radial-gradient(90% 120% at 10% 100%,#2f6fb0,transparent 65%),
+  linear-gradient(120deg,#7fb2dc,#d7e9f7 70%)}
+.arte.a2::before{background:
+  radial-gradient(80% 60% at 30% 20%,rgba(156,200,234,.75),transparent 60%),
+  radial-gradient(90% 80% at 100% 100%,#0a1626,transparent 70%),
+  linear-gradient(200deg,#2f6fb0,#173a63)}
+.arte.a3::before{background:
+  radial-gradient(70% 55% at 75% 78%,rgba(255,255,255,.75),transparent 62%),
+  radial-gradient(90% 80% at 0% 0%,#5d98cc,transparent 70%),
+  linear-gradient(160deg,#a9d0ee,#e6f1f9)}
+.arte .palavra{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);font-family:var(--display);font-weight:300;font-size:clamp(30px,9vw,46px);line-height:1;letter-spacing:-.02em;color:#0d1c2e;opacity:.82}
+.arte.a2 .palavra{color:var(--gelo)}
+.trat.largo .palavra{font-size:clamp(44px,13vw,76px);left:22px}
+
+/* atalhos */
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.atalho{aspect-ratio:157/210;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:14px}
+.atalho::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(8,18,31,.78))}
+.atalho b{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.1}
+.atalho.equipe{background-image:url(assets/equipe.jpg);background-position:47% 30%}
+.atalho.mapa{background:
+  radial-gradient(70% 50% at 70% 25%,rgba(156,200,234,.55),transparent 65%),
+  linear-gradient(170deg,#2f6fb0,#14293f)}
+.atalho.mapa i{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:54px;height:54px;color:var(--gelo);opacity:.9}
+
+/* sobre */
+.sobre{margin-top:34px;padding:30px 0 0;border-top:1px solid var(--linha);display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px}
+.sobre h2{font-family:var(--display);font-weight:300;font-size:28px;line-height:1.15;text-wrap:balance}
+.sobre h2 span{color:var(--azul);font-weight:500}
+.sobre p{color:var(--suave);font-size:15.5px;max-width:60ch}
+.redes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.redes a{border:1px solid var(--linha);border-radius:999px;padding:9px 16px;font-size:14px;font-family:var(--display);font-weight:500;transition:background .2s,border-color .2s}
+.redes a:hover{background:rgba(156,200,234,.12);border-color:var(--azul)}
+
+/* rodapé */
+.rodape{display:flex;flex-direction:column;align-items:center;gap:14px;padding:56px 24px 44px;text-align:center}
+.rodape .marca{width:38px;height:38px;background:var(--suave);-webkit-mask:url(assets/marca.png) center/contain no-repeat;mask:url(assets/marca.png) center/contain no-repeat}
+.rodape p{font-family:var(--display);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave)}
+.rodape small{font-size:12px;color:rgba(238,244,248,.38)}
+
+/* entrada */
+@media (prefers-reduced-motion:no-preference){
+  .rev{animation:sobe .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+  @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+@media (min-width:768px){
+  .pilula-topo{display:flex}
+  .pagina{padding-top:56px;gap:26px}
+  h1{font-size:44px}
+  .capa{grid-template-columns:2.05fr 1fr}
+  .capa .grande{aspect-ratio:4/5;background-position:50% 38%}
+  .trat h2{font-size:24px}
+  .trat.largo h2{font-size:28px}
+  .atalho b{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="fundo-marca" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="logo" href="./" aria-label="Leal Saúde Odontológica">
+      <span class="marca"></span><span class="leal"></span><small>Saúde<br>Odontológica</small>
+    </a>
+    <a class="pilula-topo" data-wa="agendar" href="#" target="_blank" rel="noopener">Agendar consulta
+      <svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="cabeca">
+    <p class="olho rev">Braço do Norte, Santa Catarina</p>
+    <h1 class="rev" style="--d:90ms">Seu sorriso mais bonito começa quando você volta a se sentir <span>confiante.</span></h1>
+  </div>
+
+  <div class="capa">
+    <div class="img grande rev" style="--d:180ms" role="img" aria-label="Dra. Bárbara Leal">
+      <p class="selo">Leal Saúde Odontológica</p>
+    </div>
+    <div class="lado">
+      <div class="img cetim rev" style="--d:270ms" role="img" aria-label="Símbolo da Leal Saúde Odontológica"></div>
+      <div class="img rev" style="--d:360ms" role="img" aria-label="Dra. Bárbara na clínica"></div>
+    </div>
+  </div>
+
+  <div class="assinatura rev" style="--d:450ms">
+    <b>Dra. Bárbara Leal</b>
+    <span>Cirurgiã-dentista · CROSC 19058</span>
+  </div>
+
+  <a class="cta rev" style="--d:520ms" data-wa="agendar" href="#" target="_blank" rel="noopener">
+    <div><b>Agendar minha consulta</b><small>no WhatsApp</small></div>
+    <span class="bola"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+  </a>
+
+  <div class="faixa"><span>Tratamentos</span><span>03</span></div>
+
+  <div class="tratamentos">
+    <a class="trat largo" data-wa="clareamento dental" href="#" target="_blank" rel="noopener">
+      <div class="img arte a1">
+        <p class="selo topo-esq">Estética</p>
+        <p class="palavra" aria-hidden="true">mais claro</p>
+        <span class="bola"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+      </div>
+      <div class="rot"><span class="num">01</span><div><h2>Clareamento dental</h2><p>Dentes mais brancos, com segurança</p></div></div>
+    </a>
+    <a class="trat" data-wa="tratamento de canal" href="#" target="_blank" rel="noopener">
+      <div class="img arte a2">
+        <p class="selo topo-esq">Endodontia</p>
+        <p class="palavra" aria-hidden="true">sem<br>medo</p>
+        <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+      </div>
+      <div class="rot"><span class="num">02</span><div><h2>Tratamento de canal</h2><p>Para acabar com a dor na causa</p></div></div>
+    </a>
+    <a class="trat" data-wa="cáries e dor de dente" href="#" target="_blank" rel="noopener">
+      <div class="img arte a3">
+        <p class="selo topo-esq">Clínica geral</p>
+        <p class="palavra" aria-hidden="true">sem<br>dor</p>
+        <span class="bola"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+      </div>
+      <div class="rot"><span class="num">03</span><div><h2>Cáries e dor de dente</h2><p>Avaliação e tratamento</p></div></div>
+    </a>
+  </div>
+
+  <div class="atalhos">
+    <a class="img atalho equipe" href="#sobre">
+      <b>Quem somos</b>
+      <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+    </a>
+    <a class="img atalho mapa" href="https://www.google.com/maps/search/?api=1&query=Leal%20Sa%C3%BAde%20Odontol%C3%B3gica%20Bra%C3%A7o%20do%20Norte%20SC" target="_blank" rel="noopener">
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></i>
+      <b>Como chegar</b>
+      <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+    </a>
+  </div>
+
+  <section class="sobre" id="sobre">
+    <p class="olho">Quem somos</p>
+    <h2>Leal quer dizer <span>confiável.</span></h2>
+    <p>A Leal Saúde Odontológica nasceu do sobrenome da Dra. Bárbara e do que ela quer entregar a cada paciente: um cuidado em que dá para confiar.</p>
+    <p>Se você tem medo de dentista, tudo bem. Aqui a gente respeita o seu tempo, explica cada etapa e faz você se sentir seguro de verdade.</p>
+    <div class="redes">
+      <a href="https://www.instagram.com/dra.barbaraleal/" target="_blank" rel="noopener">@dra.barbaraleal</a>
+      <a href="https://www.instagram.com/lealsaudeodontologica/" target="_blank" rel="noopener">@lealsaudeodontologica</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span class="marca" aria-hidden="true"></span>
+  <p>Leal Saúde Odontológica</p>
+  <small>Dra. Bárbara Leal · CROSC 19058 · Braço do Norte, SC</small>
+</footer>
+
+<script>
+// Links do WhatsApp: troque o número aqui se mudar.
+(function(){
+  var numero = "5548999400140";
+  var agendar = "Olá! Gostaria de agendar uma consulta com a Dra Bárbara";
+  document.querySelectorAll("[data-wa]").forEach(function(a){
+    var t = a.getAttribute("data-wa");
+    var msg = t === "agendar" ? agendar : "Olá! Vim pelo site e quero saber sobre " + t + ".";
+    a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg);
+  });
+})();
+</script>
+</body>
+</html>
