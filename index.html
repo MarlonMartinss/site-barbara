@@ -108,6 +108,8 @@ a:hover .bola{transform:rotate(45deg)}
 .trat .img{aspect-ratio:157/215}
 .trat.largo .img{aspect-ratio:327/190}
 .trat .bola{position:absolute;right:12px;bottom:12px;width:38px;height:38px;font-size:14px}
+.trat .img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.trat.largo .img{aspect-ratio:3/2}
 .trat .rot{display:flex;gap:12px;align-items:baseline}
 .trat .num{font-family:var(--display);font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 .trat h2{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;text-wrap:balance}
@@ -218,13 +220,13 @@ a:hover .bola{transform:rotate(45deg)}
   <div class="faixa"><span>Tratamentos</span><span>03</span></div>
 
   <div class="tratamentos">
-    <a class="trat largo" data-wa="clareamento dental" href="#" target="_blank" rel="noopener">
-      <div class="img arte a1">
-        <p class="selo topo-esq">Estética</p>
-        <p class="palavra" aria-hidden="true">mais claro</p>
-        <span class="bola"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+    <a class="trat largo" data-wa="estética dental" href="#" target="_blank" rel="noopener">
+      <div class="img">
+        <video src="assets/caso-estetica.mp4" poster="assets/caso-estetica.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois: tratamento de manchas brancas nos dentes"></video>
+        <p class="selo topo-esq">Caso real</p>
+        <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
       </div>
-      <div class="rot"><span class="num">01</span><div><h2>Clareamento dental</h2><p>Dentes mais brancos, com segurança</p></div></div>
+      <div class="rot"><span class="num">01</span><div><h2>Estética dental</h2><p>Manchas brancas e clareamento</p></div></div>
     </a>
     <a class="trat" data-wa="tratamento de canal" href="#" target="_blank" rel="noopener">
       <div class="img arte a2">
@@ -277,6 +279,9 @@ a:hover .bola{transform:rotate(45deg)}
 <script>
 // Links do WhatsApp: troque o número aqui se mudar.
 (function(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video").forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+  }
   var numero = "5548991717240";
   var agendar = "Olá! Gostaria de agendar uma consulta com a Dra. Bárbara";
   document.querySelectorAll("[data-wa]").forEach(function(a){
