@@ -110,6 +110,13 @@ a:hover .bola{transform:rotate(45deg)}
 .trat .bola{position:absolute;right:12px;bottom:12px;width:38px;height:38px;font-size:14px}
 .trat .img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .trat.largo .img{aspect-ratio:3/2}
+.trat.largo{min-width:0}
+.espia{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px}
+.espia::-webkit-scrollbar{display:none}
+.espia .img{flex:0 0 84%;scroll-snap-align:start;aspect-ratio:3/2}
+.conta{display:flex;align-items:center;font-family:var(--display);font-size:13px;color:var(--suave);letter-spacing:.12em;margin-top:-2px}
+.conta .barra{flex:1;height:2px;background:var(--linha);margin:0 14px;border-radius:2px;position:relative;overflow:hidden}
+.conta .barra i{position:absolute;inset:0 50% 0 0;background:var(--azul);transition:transform .3s}
 .trat .rot{display:flex;gap:12px;align-items:baseline}
 .trat .num{font-family:var(--display);font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 .trat h2{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;text-wrap:balance}
@@ -220,14 +227,22 @@ a:hover .bola{transform:rotate(45deg)}
   <div class="faixa"><span>Tratamentos</span><span>03</span></div>
 
   <div class="tratamentos">
-    <a class="trat largo" data-wa="estética dental" href="#" target="_blank" rel="noopener">
-      <div class="img">
-        <video src="assets/caso-estetica.mp4" poster="assets/caso-estetica.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Antes e depois: tratamento de manchas brancas nos dentes"></video>
-        <p class="selo topo-esq">Caso real</p>
-        <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+    <div class="trat largo">
+      <div class="espia" id="casos">
+        <a class="img" data-wa="remoção de manchas brancas" href="#" target="_blank" rel="noopener">
+          <video src="assets/caso-estetica.mp4" poster="assets/caso-estetica.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Caso 1, antes e depois: remoção de manchas brancas"></video>
+          <p class="selo topo-esq">Caso real</p>
+          <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+        </a>
+        <a class="img" data-wa="remoção de manchas brancas" href="#" target="_blank" rel="noopener">
+          <video src="assets/caso-estetica-2.mp4" poster="assets/caso-estetica-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Caso 2, antes e depois: remoção de manchas brancas"></video>
+          <p class="selo topo-esq">Caso real</p>
+          <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+        </a>
       </div>
-      <div class="rot"><span class="num">01</span><div><h2>Remoções de manchas brancas</h2><p>Com mínimos desgastes</p></div></div>
-    </a>
+      <div class="conta" aria-hidden="true"><span id="casos-n">1 / 2</span><span class="barra"><i id="casos-b"></i></span><span>arraste</span></div>
+      <a class="rot" data-wa="remoção de manchas brancas" href="#" target="_blank" rel="noopener"><span class="num">01</span><div><h2>Remoções de manchas brancas</h2><p>Com mínimos desgastes</p></div></a>
+    </div>
     <a class="trat" data-wa="tratamento de canal" href="#" target="_blank" rel="noopener">
       <div class="img arte a2">
         <p class="selo topo-esq">Endodontia</p>
@@ -282,6 +297,12 @@ a:hover .bola{transform:rotate(45deg)}
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelectorAll("video").forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
   }
+  var casos = document.getElementById("casos");
+  if (casos) casos.addEventListener("scroll", function(){
+    var i = casos.scrollLeft > casos.clientWidth * 0.3 ? 1 : 0;
+    document.getElementById("casos-n").textContent = (i + 1) + " / 2";
+    document.getElementById("casos-b").style.transform = "translateX(" + (i * 100) + "%)";
+  });
   var numero = "5548991717240";
   var agendar = "Olá! Gostaria de agendar uma consulta com a Dra. Bárbara";
   document.querySelectorAll("[data-wa]").forEach(function(a){
