@@ -114,6 +114,13 @@ a:hover .bola{transform:rotate(45deg)}
 .espia{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px}
 .espia::-webkit-scrollbar{display:none}
 .espia .img{flex:0 0 84%;scroll-snap-align:start;aspect-ratio:3/2}
+.resbloco{grid-column:1/-1;min-width:0;display:flex;flex-direction:column;gap:16px;margin-bottom:10px}
+.resbloco .faixa{margin-top:6px}
+.res-sub{color:var(--suave);font-size:15px;margin-top:-6px}
+.res{flex:0 0 74%;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+.res img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--raio);background:var(--fundo-2)}
+.res figcaption{font-family:var(--display);font-size:18px;line-height:1.25;text-wrap:balance}
+@media (min-width:768px){.res{flex-basis:46%}}
 .conta{display:flex;align-items:center;font-family:var(--display);font-size:13px;color:var(--suave);letter-spacing:.12em;margin-top:-2px}
 .conta .barra{flex:1;height:2px;background:var(--linha);margin:0 14px;border-radius:2px;position:relative;overflow:hidden}
 .conta .barra i{position:absolute;inset:0 50% 0 0;background:var(--azul);transition:transform .3s}
@@ -245,6 +252,33 @@ a:hover .bola{transform:rotate(45deg)}
       </div>
       <div class="rot"><div><h2>Faceta em resina composta</h2><p>Dente escurecido</p></div></div>
     </div>
+    <div class="resbloco">
+    <div class="faixa"><span>Resultados reais</span></div>
+      <p class="res-sub">Sorrisos de pacientes da clínica, antes e depois.</p>
+    <div class="espia" id="res">
+      <figure class="res">
+        <img src="assets/resultado-1.jpg" alt="Antes e depois: Fechamento de diastema com resina composta" loading="lazy" width="1100" height="1375">
+        <figcaption>Fechamento de diastema com resina composta</figcaption>
+      </figure>
+      <figure class="res">
+        <img src="assets/resultado-2.jpg" alt="Antes e depois: Gengivoplastia com acréscimos estratégicos em resina composta" loading="lazy" width="1100" height="1375">
+        <figcaption>Gengivoplastia com acréscimos estratégicos em resina composta</figcaption>
+      </figure>
+      <figure class="res">
+        <img src="assets/resultado-3.jpg" alt="Antes e depois: Clareamento dental" loading="lazy" width="1100" height="1375">
+        <figcaption>Clareamento dental</figcaption>
+      </figure>
+      <figure class="res">
+        <img src="assets/resultado-4.jpg" alt="Antes e depois: Gengivoplastia" loading="lazy" width="1100" height="1375">
+        <figcaption>Gengivoplastia</figcaption>
+      </figure>
+      <figure class="res">
+        <img src="assets/resultado-5.jpg" alt="Antes e depois: Faceta em resina composta" loading="lazy" width="1100" height="1375">
+        <figcaption>Faceta em resina composta</figcaption>
+      </figure>
+    </div>
+    <div class="conta" aria-hidden="true"><span id="res-n">1 / 5</span><span class="barra"><i id="res-b" style="inset:0 80% 0 0"></i></span><span>arraste</span></div>
+    </div>
     <a class="trat" data-wa="tratamento de canal" href="#" target="_blank" rel="noopener">
       <div class="img" style="background-image:url(assets/dra-barbara-canal.jpg);background-position:50% 18%" role="img" aria-label="Dra. Bárbara Leal">
         <p class="selo topo-esq">Endodontia</p>
@@ -290,19 +324,26 @@ a:hover .bola{transform:rotate(45deg)}
     caixa.style.cursor = "pointer";
     caixa.addEventListener("click", function(){ if (v.paused) v.play(); else v.pause(); });
   });
-  var casos = document.getElementById("casos");
-  if (casos) casos.addEventListener("scroll", function(){
-    var itens = casos.querySelectorAll(".img"), i = 0, menor = Infinity;
-    itens.forEach(function(el, k){
-      var d = Math.abs(el.offsetLeft - casos.offsetLeft - casos.scrollLeft - 24);
-      if (d < menor) { menor = d; i = k; }
+  function carrossel(id, seletor, aoMudar){
+    var c = document.getElementById(id);
+    if (!c) return;
+    c.addEventListener("scroll", function(){
+      var itens = c.querySelectorAll(seletor), i = 0, menor = Infinity;
+      itens.forEach(function(el, k){
+        var d = Math.abs(el.offsetLeft - c.offsetLeft - c.scrollLeft - 24);
+        if (d < menor) { menor = d; i = k; }
+      });
+      if (c.scrollLeft >= c.scrollWidth - c.clientWidth - 4) i = itens.length - 1;
+      document.getElementById(id + "-n").textContent = (i + 1) + " / " + itens.length;
+      document.getElementById(id + "-b").style.transform = "translateX(" + (i * 100) + "%)";
+      if (aoMudar) aoMudar(itens[i]);
     });
-    if (casos.scrollLeft >= casos.scrollWidth - casos.clientWidth - 4) i = itens.length - 1;
-    document.getElementById("casos-n").textContent = (i + 1) + " / " + itens.length;
-    document.getElementById("casos-b").style.transform = "translateX(" + (i * 100) + "%)";
-    document.getElementById("casos-t").textContent = itens[i].dataset.t;
-    document.getElementById("casos-s").textContent = itens[i].dataset.s;
+  }
+  carrossel("casos", ".img", function(el){
+    document.getElementById("casos-t").textContent = el.dataset.t;
+    document.getElementById("casos-s").textContent = el.dataset.s;
   });
+  carrossel("res", ".res");
   var numero = "5548991717240";
   var agendar = "Olá! Gostaria de agendar uma consulta com a Dra. Bárbara";
   document.querySelectorAll("[data-wa]").forEach(function(a){
