@@ -148,7 +148,14 @@ a:hover .bola{transform:rotate(45deg)}
 .trat.largo .palavra{font-size:clamp(44px,13vw,76px);left:22px}
 
 /* atalhos */
-.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.depo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;background:var(--fundo-2);border:1px solid var(--linha);border-radius:var(--raio);padding:20px 20px 20px 22px;transition:border-color .2s,transform .25s}
+.depo:hover{border-color:var(--azul);transform:translateY(-2px)}
+.depo div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.depo .estrelas{color:#f2c14e;font-size:15px;letter-spacing:3px}
+.depo b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15}
+.depo small{font-size:14px;color:var(--suave)}
+.depo .bola{position:static;flex:none}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:0}
 .atalho{aspect-ratio:157/210;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:14px}
 .atalho::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(8,18,31,.78))}
 .atalho b{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.1}
@@ -295,6 +302,14 @@ a:hover .bola{transform:rotate(45deg)}
     </a>
   </div>
 
+  <a class="depo" href="depoimentos/">
+    <div>
+      <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+      <b>Depoimentos e avaliações</b>
+      <small>5,0 no Google · 39 avaliações</small>
+    </div>
+    <span class="bola clara"><svg class="seta" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+  </a>
   <div class="atalhos">
     <a class="img atalho equipe" href="quem-somos/">
       <b>Quem somos</b>
